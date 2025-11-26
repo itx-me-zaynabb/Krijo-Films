@@ -1,51 +1,48 @@
-import React from "react";
-import { FaSearch, FaBell } from "react-icons/fa";
+import React, { useState } from "react";
+import "./App.css";
 
-export default function Header() {
+import Header from "./components/Header";
+import Mid from "./components/Mid";
+import MoviesLoader from "./components/MoviesLoader";
+import WatchTrailer from "./components/WatchTrailer";
+import UpcomingTickets from "./components/UpcomingTickets";
+import NewsLetter from "./components/NewsLetter";
+import UpcomingEvents from "./components/UpcomingEvents";
+import Footer from "./components/Footer";
+
+import SignIn from "./components/SignIn";
+import SignUp from "./components/SignUp";
+
+function App() {
+  // authModal can be: null | "signin" | "signup"
+  const [authModal, setAuthModal] = useState(null);
+
+  // closeAuth(null) will close modal, closeAuth("signup") will switch to signup, etc.
+  const closeAuth = (next = null) => {
+    setAuthModal(next);
+  };
+
   return (
-    <header className="w-full fixed top-0 left-0 z-50 bg-black/80 backdrop-blur-sm text-white">
-      <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between py-4">
-        <div className="flex items-center gap-4">
-          {/* Non-interactive, smaller, animated logo */}
-          <img
-            src="/images/logo.png"
-            alt="Logo"
-            className="h-8 w-8 animate-pulse transition-transform hover:scale-110"
-          />
-        </div>
+    <>
+      <Header
+        showSignIn={() => setAuthModal("signin")}
+        showSignUp={() => setAuthModal("signup")}
+      />
 
-        <ul className="hidden md:flex items-center gap-8 text-sm font-medium">
-          <li className="hover:text-red-500 transition-colors">
-            <a href="#home">Home</a>
-          </li>
-          <li className="hover:text-red-500 transition-colors">
-            <a href="#featured">Featured</a>
-          </li>
-          <li className="hover:text-red-500 transition-colors">
-            <a href="#genre">Genre</a>
-          </li>
-          <li className="hover:text-red-500 transition-colors">
-            <a href="#new">New Releases</a>
-          </li>
-          <li className="hover:text-red-500 transition-colors">
-            <a href="#coming">Coming Soon</a>
-          </li>
-        </ul>
+      {/* Auth modals */}
+      {authModal === "signin" && <SignIn closeAuth={closeAuth} />}
+      {authModal === "signup" && <SignUp closeAuth={closeAuth} />}
 
-        <div className="hidden md:flex items-center gap-5">
-          <FaSearch
-            className="text-white hover:text-red-500 transition-colors"
-            size={18}
-          />
-          <FaBell
-            className="text-white hover:text-red-500 transition-colors"
-            size={18}
-          />
-          <button className="bg-red-600 hover:bg-red-700 px-5 py-2 rounded-full text-sm font-semibold">
-            SIGN IN
-          </button>
-        </div>
-      </nav>
-    </header>
+      {/* Main page sections */}
+      <Mid />
+      <MoviesLoader />
+      <WatchTrailer />
+      <UpcomingTickets />
+      <NewsLetter />
+      <UpcomingEvents />
+      <Footer />
+    </>
   );
 }
+
+export default App;
