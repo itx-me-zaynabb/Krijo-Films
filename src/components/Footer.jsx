@@ -9,38 +9,38 @@ import {
   FaImdb,
 } from "react-icons/fa";
 
+const footerNav = [
+  { label: "Home", href: "#home" },
+  { label: "About Us", href: "#aboutus" }, // you can create About section later
+  { label: "Featured Movies", href: "#featured" },
+  { label: "New Releases", href: "#new" },
+  { label: "Contact Us", href: "#contactus" }, // you can create Contact section later
+];
+
+const socialIcons = [FaFacebookF, FaInstagram, FaYoutube, FaImdb];
+
 const Footer = () => {
   return (
     <footer className="w-full bg-black text-white py-10 flex flex-col items-center">
-      {/* Logo */}
       <img className="h-10 mb-4" src="/images/Frame-1.png" alt="Krijo Logo" />
 
-      {/* Navigation */}
       <ul className="flex flex-wrap justify-center gap-6 mb-6 text-lg font-medium">
-        {[
-          "Home",
-          "About Us",
-          "Featured Movies",
-          "New Releases",
-          "Contact Us",
-        ].map((item, index) => (
+        {footerNav.map((item, index) => (
           <li
             key={index}
             className="hover:text-red-500 transition-colors duration-300"
           >
-            <a href={`#${item.toLowerCase().replace(/\s/g, "")}`}>{item}</a>
+            <a href={item.href}>{item.label}</a>
           </li>
         ))}
       </ul>
 
-      {/* Description */}
       <p className="text-gray-300 text-center max-w-xl mb-6">
         Experience the best of Albanian cinema with Krijo Films. Watch exclusive
         movies, discover new releases, and enjoy premium content anytime,
         anywhere.
       </p>
 
-      {/* Contact Info */}
       <div className="flex flex-col items-center gap-3 mb-6 text-gray-300">
         <div className="flex items-center gap-2 cursor-pointer transition-transform duration-300 hover:text-red-500 hover:scale-105">
           <FaEnvelope className="text-red-500" /> Krijofilms@gmail.com
@@ -53,9 +53,8 @@ const Footer = () => {
         </div>
       </div>
 
-      {/* Social Icons */}
       <div className="flex gap-4 mb-6 text-white">
-        {[FaFacebookF, FaInstagram, FaYoutube, FaImdb].map((Icon, index) => (
+        {socialIcons.map((Icon, index) => (
           <a
             key={index}
             href="#"
@@ -66,7 +65,6 @@ const Footer = () => {
         ))}
       </div>
 
-      {/* Footer Bottom */}
       <p className="text-gray-500 text-sm border-t border-gray-800 pt-4 text-center w-full">
         © 2025 Krijo Films. Të gjitha të drejtat e rezervuara. |{" "}
         <a

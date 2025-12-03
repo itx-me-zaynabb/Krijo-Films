@@ -2,7 +2,10 @@ import React from "react";
 
 const WatchTrailer = () => {
   return (
-    <section className="w-full bg-neutral-950 py-10 flex flex-col items-center">
+    <section
+      id="genre"
+      className="w-full bg-neutral-950 py-10 flex flex-col items-center"
+    >
       {/* Title with film icon */}
       <h2 className="flex items-center gap-3 text-white text-3xl font-bold tracking-wide">
         <img
@@ -22,7 +25,6 @@ const WatchTrailer = () => {
           className="w-full h-auto object-cover rounded-xl transition-transform duration-300 ease-in-out group-hover:scale-[1.02]"
         />
 
-        {/* FIXED → overlay removed on hover */}
         <div className="absolute inset-0 bg-black/30 transition-opacity duration-300 group-hover:bg-transparent"></div>
 
         <button

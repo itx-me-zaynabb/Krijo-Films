@@ -1,14 +1,19 @@
+// src/components/Header.jsx
 import React, { useState } from "react";
 import { FaBars, FaTimes } from "react-icons/fa";
+import { useNavigate, Link } from "react-router-dom";
 
-export default function Header({ showSignIn, showSignUp }) {
+export default function Header() {
   const [open, setOpen] = useState(false);
+  const navigate = useNavigate();
 
   return (
     <>
       <header className="w-full fixed top-0 left-0 z-50 bg-black/80 backdrop-blur-sm text-white">
         <nav className="max-w-7xl mx-auto px-6 flex items-center justify-between py-4">
-          <img src="images/logo.png" alt="Logo" className="h-10" />
+          <Link to="/">
+            <img src="/images/logo.png" alt="Logo" className="h-10" />
+          </Link>
 
           <ul className="hidden md:flex items-center gap-8 text-sm font-medium">
             <li className="hover:text-red-500">
@@ -30,14 +35,14 @@ export default function Header({ showSignIn, showSignUp }) {
 
           <div className="flex items-center gap-4">
             <button
-              onClick={showSignIn}
+              onClick={() => navigate("/signin")}
               className="px-4 py-2 rounded-full text-sm font-semibold bg-red-600 text-white hover:bg-red-700 transition"
             >
               SIGN IN
             </button>
 
             <button
-              onClick={showSignUp}
+              onClick={() => navigate("/signup")}
               className="px-4 py-2 rounded-full text-sm font-semibold bg-neutral-300 text-black hover:bg-gray-200 transition"
             >
               SIGN UP
@@ -88,6 +93,29 @@ export default function Header({ showSignIn, showSignUp }) {
                 <a onClick={() => setOpen(false)} href="#coming">
                   Coming Soon
                 </a>
+              </li>
+
+              <li className="pt-3">
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    navigate("/signin");
+                  }}
+                  className="w-full bg-red-600 py-2 rounded-full"
+                >
+                  Sign In
+                </button>
+              </li>
+              <li>
+                <button
+                  onClick={() => {
+                    setOpen(false);
+                    navigate("/signup");
+                  }}
+                  className="w-full bg-neutral-300 py-2 rounded-full text-black"
+                >
+                  Sign Up
+                </button>
               </li>
             </ul>
           </div>

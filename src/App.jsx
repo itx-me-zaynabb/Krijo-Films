@@ -1,5 +1,6 @@
-import React, { useState } from "react";
-import "./App.css";
+// src/App.jsx
+import React from "react";
+import { Routes, Route } from "react-router-dom";
 
 import Header from "./components/Header";
 import Mid from "./components/Mid";
@@ -13,27 +14,9 @@ import Footer from "./components/Footer";
 import SignIn from "./components/SignIn";
 import SignUp from "./components/SignUp";
 
-function App() {
-  // authModal can be: null | "signin" | "signup"
-  const [authModal, setAuthModal] = useState(null);
-
-  // closeAuth(null) will close modal, closeAuth("signup") will switch to signup, etc.
-  const closeAuth = (next = null) => {
-    setAuthModal(next);
-  };
-
+function HomePage() {
   return (
     <>
-      <Header
-        showSignIn={() => setAuthModal("signin")}
-        showSignUp={() => setAuthModal("signup")}
-      />
-
-      {/* Auth modals */}
-      {authModal === "signin" && <SignIn closeAuth={closeAuth} />}
-      {authModal === "signup" && <SignUp closeAuth={closeAuth} />}
-
-      {/* Main page sections */}
       <Mid />
       <MoviesLoader />
       <WatchTrailer />
@@ -45,4 +28,15 @@ function App() {
   );
 }
 
-export default App;
+export default function App() {
+  return (
+    <>
+      <Header />
+      <Routes>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/signin" element={<SignIn />} />
+        <Route path="/signup" element={<SignUp />} />
+      </Routes>
+    </>
+  );
+}
