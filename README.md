@@ -1,16 +1,97 @@
-# React + Vite
+# 🎬 Krijo Films
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Krijo Films ek modern movie-themed web application hai jo React ecosystem par build ki gayi hai.  
+Ye users ko fast, smooth aur attractive UI experience provide karti hai — bina page reload ke!
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## 🚀 Tech Stack Used
 
-## React Compiler
+- **React** → Component-based UI development
+- **Vite** → Fast bundler with optimized build output
+- **Tailwind CSS** → Utility-first responsive styling
+- **React Router DOM** → Navigation between pages (SPA)
+- **Formik** → Form handling and input state management
+- **Yup** → Schema-based form validation and error messages
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+---
 
-## Expanding the ESLint configuration
+## ✨ Features
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+✔ Modern & Fully Responsive UI  
+✔ Fast SPA Routing (no reloads)  
+✔ Sign In / Sign Up authentication UI  
+✔ Reusable components architecture  
+✔ Smooth user experience & animations  
+✔ Scalable folder structure  
+
+---
+
+## 📁 Folder Structure
+
+
+Krijo-Films/
+│
+├─ public/
+│ └─ images/ # Public logo + images
+│
+├─ src/
+│ ├─ assets/
+│ │ └─ images/ # Project images and icons
+│ │
+│ ├─ components/ # Reusable components
+│ │ ├─ Header.jsx
+│ │ ├─ Footer.jsx
+│ │ ├─ Mid.jsx
+│ │ ├─ MoviesLoader.jsx
+│ │ ├─ WatchTrailer.jsx
+│ │ ├─ UpcomingTickets.jsx
+│ │ ├─ UpcomingEvents.jsx
+│ │ ├─ NewsLetter.jsx
+│ │ ├─ SignIn.jsx
+│ │ └─ SignUp.jsx
+│ │
+│ ├─ pages/
+│ │ └─ HomePage.jsx # Main homepage
+│ │
+│ ├─ App.jsx # Routes + main layout
+│ ├─ main.jsx # Entry & BrowserRouter Setup
+│ └─ App.css # Global styling
+│
+├─ package.json
+├─ index.html
+└─ README.md
+
+
+---
+
+## 🌐 Routes Overview
+
+| Route | Screen |
+|------|--------|
+| `/` | Home Page |
+| `/signin` | Sign In Page |
+| `/signup` | Sign Up Page |
+
+SPA Routing implemented using **React Router DOM ⚡**
+
+---
+
+## 🛠 Installation Guide
+
+```bash
+git clone https://github.com/itx-me-zaynabb/Krijo-Films.git
+cd Krijo-Films
+npm install
+npm run dev
+
+
+Run the app in browser:
+
+http://localhost:5173
+
+👩‍💻 Developer
+
+Zainab
+Frontend Developer — React.js | TailwindCSS | UI/UX
+
